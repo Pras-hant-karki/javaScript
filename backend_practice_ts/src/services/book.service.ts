@@ -6,10 +6,25 @@ import { Book } from "../types/book.type";
 import { IBookRepository, BookRepository } from "../repositories/book.repository";
 
 
-let bookRepository: IBookRepository= new BookRepository()
+let bookRepository: IBookRepository= new BookRepository();
 
 export class BookService{
-    getAllBooks():Book[]{
+    createBook(book: createBookDTO) {
+        //business logic
+        const exist = bookRepository.getBookById(book.id);
+        if (exist) {
+            throw new Error("Book ID already exists");
+        }
+        const newBook: Book ={
+            id: book.id,
+            title: book.title
+        };
+        let created: Book = bookRepository.createBook(newBook);
+        // latter transform/map
+        // ...
+        return created;
+    } 
+       getAllBooks():Book[]{
         let response : Book[]=bookRepository.getBooks()
         .map
            ((book)=>{

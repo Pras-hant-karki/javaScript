@@ -14,31 +14,21 @@ let bookService = new BookService()
 
 export class BookController {
     createBook(req:Request,res:Response){
-
-        const parsedBook=createBookDTO.safeParse(req.body)
+        try{
+            const parsedBook=createBookDTO.safeParse(req.body)
         // Auto Validation
         if(!parsedBook.success){
             return res.status(400).json({errors: parsedBook.error})
         }
-        const {id,title}= req.body //destructure
-        
-        
-        // if(!title){
-        //     return res.status(400).json({message:"Title is required"})
-        // }
-        // if(!id){
-        //     return res.status(400).json({message:"ID is required"})
-        // }
-        
-        
-        
-        const checkId: boolean = boo.some((book)=>book.id===id)
-        if(checkId){
-            return res.status(409).json({message:"Book with this ID already exists"})
+        const {id,title}= parsedBook.data;
+        const newBook: Book = bookService.createBook({id, title}); //destructure
+        return res.status(201).json(newBook);
         }
-        const newbook: Book={id, title};
-        books.push(newbook)
-        return res.status(201).json(newbook)
+        catch(error: Error | any){
+            return res.status(500).send(error.message ?? "Internal Server Error")
+        }
+
+        
     }
    
     getBooks=(req:Request,res:Response)=>{
